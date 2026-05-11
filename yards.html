@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АЙДА.ГУЛЯТЬ — Жизнь дворов</title>
+  <link rel="stylesheet" href="./css/normalize.css">
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-box">
+      <div class="header__logo">
+        <img class="header__logo-icon" src="./images/logo/logotip.png" alt="logo">
+        <h2 class="header__logo-title">АЙДА.ГУЛЯТЬ</h2>
+      </div>
+      <nav class="header__nav nav">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html" data-i18n="nav.home">Главная</a></li>
+          <li class="nav__item nav__item--divider">/</li>
+          <li class="nav__item"><a class="nav__link" href="./index.html#routes" data-i18n="nav.routes">Маршруты</a></li>
+          <li class="nav__item nav__item--divider">/</li>
+          <li class="nav__item"><a class="nav__link" href="#" style="font-weight:600" data-i18n="nav.yards">ЖИЗНЬ ДВОРОВ</a></li>
+        </ul>
+      </nav>
+      <div class="header__lang lang">
+        <div class="lang-switches">
+          <button class="lang__option" data-lang="ru">RU</button>
+          <button class="lang__option" data-lang="tt">TAT</button>
+          <button class="lang__option" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="route-info">
+      <h1 class="route-info__title" data-i18n="yards.title">ЖИЗНЬ ДВОРОВ</h1>
+      <div class="route-info__stats">
+          <div class="route-info__stat" data-i18n="yards.stat.dist">3.5 км</div>
+          <div class="route-info__stat" data-i18n="yards.stat.time">1.5 часа</div>
+          <div class="route-info__stat" data-i18n="yards.stat.temp">Легкий</div>
+      </div>
+    </section>
+
+    <section class="route-points">
+      <div class="points-grid">
+        
+        <div class="collage-container">
+            <div class="photo-slider">
+                <img src="images/yards/lyadskoy_current.jpg" class="img-base" alt="Лядской сад">
+                <img src="images/yards/rect_orange.png" class="img-overlay">
+                <div class="text-on-photo" data-i18n="yards.point1.title">ЛЯДСКОЙ САД</div>
+            </div>
+        </div>
+        <div class="point-description">
+          <p data-i18n="yards.point1.desc">Центральная точка притяжения. Здесь время замирает у старинного фонтана, а <span>Бабушка Ануш</span> всегда готова угостить кофе.</p>
+        </div>
+
+        <div class="collage-container">
+            <div class="photo-slider">
+                <img src="images/yards/sandetsky.jpg" class="img-base" alt="Усадьба Сандецкого">
+                <img src="images/yards/rect_orange.png" class="img-overlay">
+                <div class="text-on-photo" data-i18n="yards.point2.title">УСАДЬБА САНДЕЦКОГО</div>
+            </div>
+        </div>
+        <div class="point-description">
+            <p data-i18n="yards.point2.desc">Двор художественного музея. Летом здесь звучит <span>джаз</span>, а архитектура здания переносит в дореволюционную Казань.</p>
+        </div>
+
+        <section class="route-eats-shyrale">
+            <div class="eats-banner-wrapper"> 
+                <div class="eats-banner-orange"> 
+                    <h2 class="eats-title" data-i18n="yards.portals.title">СКРЫТЫЕ ПОРТАЛЫ:</h2>
+                    <div class="eats-description">
+                        <p data-i18n="yards.portals.list">Двор союза Писателей, Музей Боратынского, Двор Казанского университета.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="collage-container">
+            <div class="photo-slider">
+                <img src="images/yards/hermitage.jpg" class="img-base" alt="Сад Эрмитаж">
+                <img src="images/yards/rect_orange.png" class="img-overlay">
+                <div class="text-on-photo" data-i18n="yards.point3.title">САД ЭРМИТАЖ</div>
+            </div>
+        </div>
+        <div class="point-description">
+            <p data-i18n="yards.point3.desc">Самый мистический парк города на холме. Ищите <span>кривые деревья</span> и старые лестницы, ведущие вглубь казанских дворов.</p>
+        </div>
+
+        <div class="final-action">
+            <a href="https://yandex.ru/maps/-/CDT6n8pL" 
+               class="map-button" 
+               target="_blank" 
+               data-i18n="yards.map.btn">
+               Открыть карту маршрута
+            </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+      <div class="footer__container">
+        <div class="footer__col footer__col--first">
+          <div class="footer__brand">
+            <div class="footer__logo">
+              <img src="./images/logo/logotip.png" alt="Логотип" class="footer__logo-img" />
+              <span class="footer__logo-text">АЙДА.ГУЛЯТЬ</span>
+            </div>
+            <div class="footer__desc" data-i18n="footer.desc">
+              Проект о Казани, созданный для тех, кто хочет чувствовать город, а не просто смотреть на него.
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__col footer__col--nav">
+          <h2 class="footer__title" data-i18n="footer.nav.title">Навигация</h2>
+          <nav class="footer__nav">
+            <ul class="footer__list">
+              <li class="footer__item"><a href="index.html#routes" class="footer__link" data-i18n="footer.nav.allroutes">Все маршруты</a></li>
+              <li class="footer__item"><a href="index.html#about" class="footer__link" data-i18n="footer.nav.aboutcity">О городе</a></li>
+              <li class="footer__item"><a href="index.html#reviews" class="footer__link" data-i18n="footer.nav.contact">Связаться с нами</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="footer__col footer__col--routes">
+          <h2 class="footer__title" data-i18n="footer.routes.title">Маршруты</h2>
+          <nav class="footer__nav">
+            <ul class="footer__list">
+              <li class="footer__item"><a href="shurale.html" class="footer__link" data-i18n="footer.routes.route1">Следы шурэле</a></li>
+              <li class="footer__item"><a href="yards.html" class="footer__link" data-i18n="footer.routes.route2">Жизнь дворов</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <div class="footer__copyright" data-i18n="footer.copyright">© 2026 АЙДА.ГУЛЯТЬ Все права защищены</div>
+        <div class="footer__love" data-i18n="footer.love">С любовью из Татарстана</div>
+      </div>
+    </footer>
+</body>
+</html>

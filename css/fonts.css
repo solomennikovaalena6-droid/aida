@@ -1,0 +1,700 @@
+/* --- ГЛАВНЫЕ НАСТРОЙКИ СЕТКИ --- */
+
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Всё будет по центру */
+    width: 100%;
+    padding: 20px 0;
+}
+
+.points-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 60px; /* Расстояние между точками маршрута */
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* --- КОЛЛАЖ (ТОЧКА 1) --- */
+
+.collage-container {
+    position: relative; /* База для всех элементов внутри */
+    width: 100%;
+    max-width: 800px; /* Чтобы не было слишком огромным */
+    margin: 0 auto;
+    height: 500px; /* Высота, чтобы контент снизу не налезал */
+}
+
+/* --- АВТОМАТИЧЕСКАЯ СМЕНА ФОТО (Твои координаты не трогаем) --- */
+
+.photo-slider {
+    position: relative;
+    width: 100%;
+}
+
+.img-old {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1; /* Лежит снизу */
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+}
+.img-overlay {
+    position: absolute;
+    top: 85%;
+    left: 45%;
+    transform: translate(-40%, -40%) rotate(3deg);
+    width: 50%;
+    z-index: 5; /* Выше фоток, поэтому не исчезает */
+    pointer-events: none;
+}
+
+.img-new {
+    position: relative;
+    z-index: 2; /* Лежит сверху */
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    
+    /* ПОДКЛЮЧАЕМ АНИМАЦИЮ */
+    animation: auto-swap 5s infinite; 
+}
+
+/* Настройка самой анимации */
+@keyframes auto-swap {
+    0%, 45% { opacity: 1; }  /* 4.5 секунды видим новую фотку */
+    50%, 95% { opacity: 0; } /* Плавный переход и 4.5 секунды видим старую */
+    100% { opacity: 1; }     /* Возвращаемся к новой */
+}
+
+/* --- ДЕКОР И РАМКА (ВСЕГДА ПОВЕРХ) --- */
+
+.img-overlay {
+    position: absolute;
+    top: 85%;
+    left: 45%;
+    transform: translate(-40%, -40%) rotate(3deg);
+    width: 50%;
+    z-index: 5; /* Выше фоток, поэтому не исчезает */
+    pointer-events: none;
+}
+
+.text-on-photo {
+    position: absolute;
+    top: 390px; 
+    left: 220px; 
+    z-index: 10; /* Самый верхний слой */
+    transform: rotate(-5deg);
+    white-space: nowrap;
+    color: #2D5A58;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.img-decor {
+    position: absolute;
+    bottom: -270px;
+    right: 580px;
+    width: 200px;
+    z-index: 5;
+}
+
+/* --- ОПИСАНИЕ (Замок, где живут сказки) --- */
+
+.point-description {
+    text-align: center;
+    max-width: 450px;
+    margin: 7px auto 40px;
+    margin-top: -90px;
+}
+
+.point-description p {
+    font-size: 24px;
+    line-height: 1.5;
+    color: #333;
+}
+.point-description {
+    text-align: center;   /* Или left, по желанию */
+    margin-left: 300px;   /* Это толкнет весь блок вправо на 100 пикселей */
+    max-width: 500px;     /* Ограничиваем ширину, чтобы было куда двигать */
+}
+/* --- КАРТОЧКИ ОСТАЛЬНЫХ ТОЧЕК --- */
+
+.point-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.point-img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+/* --- СЕКЦИЯ ЕДЫ --- */
+
+.route-eats {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.eats-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.eat-card {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 15px;
+    width: 300px;
+}
+
+/* --- СТИЛИ ДЛЯ ТУГАН АВЫЛЫМ (С НАКЛОНОМ ВСЕГО БЛОКА) --- */
+
+.location-tugan {
+    margin-top: -40px;  /* Чуть больше отступ сверху */
+    margin-left: 30px; /* Сдвиг влево */
+    position: relative;
+    
+    /* ВОТ ОНО: Наклоняем весь коллаж целиком на 4 градуса влево */
+    transform: rotate(4deg); 
+    
+    /* Чтобы при наклоне края не были рваными */
+    backface-visibility: hidden; 
+}
+
+/* Настройка надписи для второй точки */
+.text-on-photo.tugan-title {
+    position: absolute;
+    bottom: 10px; /* Прижал к низу */
+    left: 250px;  /* Отступ слева */
+    z-index: 10;
+    
+    /* Наклон плашки относительно уже наклонённого фото (чтобы она стояла ровнее или чуть иначе) */
+    transform: rotate(-6deg); 
+    
+    /* Твои общие стили плашки подтянутся */
+}
+
+/* Описание второй точки (Оно стоит ровно, не наклоняется) */
+.description-tugan {
+    margin-top: 10px; /* Поднимаем текст к картинке */
+    margin-left: 400px; /* Текст стоит справа от картинки */
+    text-align: left;
+    max-width: 350px;
+}
+.point-description {
+    text-align: center;   /* Или left, по желанию */
+    margin-left: 300px;   /* Это толкнет весь блок вправо на 100 пикселей */
+    max-width: 500px;     /* Ограничиваем ширину, чтобы было куда двигать */
+}
+
+/* АНИМАЦИЯ СМЕНЫ ФОТО (остаётся как была) */
+.location-tugan .img-new {
+    animation: swap-photo-5s 10s infinite;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    border-radius: 20px;
+}
+
+.location-tugan .img-old {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    border-radius: 20px;
+    opacity: 1; /* Оставляем видимой под новой */
+}
+
+@keyframes swap-photo-5s {
+    0%, 45% { opacity: 1; }  
+    50%, 95% { opacity: 0; } 
+    100% { opacity: 1; }
+}
+/* Секция пролета */
+.path-section {
+    position: relative;
+    width: 100%;
+    height: 400px; /* Расстояние между точками */
+    margin-left: -200px; /* Сдвигаем всю конструкцию влево по макету */
+    z-index: 1;
+}
+
+/* Общий стиль поляроидов */
+.polaroid-mini {
+    position: absolute;
+    background: white;
+    
+    
+    /* 2. ШИРИНА ПОЛЯРОИДА (ГЛАВНЫЙ ПАРАМЕТР) */
+    width: 280px; /* Было 150px, ставь 220px, 250px или больше, пока не станет ОК */
+    
+    z-index: 10;
+    transition: transform 0.3s ease; /* Добавим плавность при наведении */
+}
+
+/* Настройка самой картинки внутри полароида */
+.polaroid-mini img {
+    width: 100%; /* Картинка растянется на всю ширину белой рамки */
+    
+    /* 3. ВЫСОТА КАРТИНКИ */
+    height: 280px; /* Увеличь соразмерно ширине (например, было 120, ставь 180 или 200) */
+    
+    object-fit: cover;
+}
+
+/* Координаты для первой фотки (верхняя левая) */
+.pol-1 {
+    top: -240px;
+    left: 25%;
+    transform: rotate(-25deg);
+}
+
+/* Координаты для второй фотки (нижняя правая) */
+.pol-2 {
+    top: -200px;
+    left: 39%;
+    transform: rotate(9deg);
+}
+
+/* Чтобы поляроиды не перекрывали описание Кабана ниже */
+.route-points .point-card {
+    position: relative;
+    z-index: 20; /* Поднимаем карточки выше поляроидов */
+    margin-top: 20px;
+}
+/* Общий стиль для векторов */
+.path-vector {
+    position: absolute;
+    width: 350px;
+    opacity: 0.5;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 1-й кусок: Поднимаем максимально высоко к Тугану */
+.path-v1 {
+    top: -320px !important; 
+    left: 20%;
+    transform: rotate(-4deg);
+}
+
+/* 3-й кусок: Уходит вниз к Кабану */
+.path-v3 {
+    top: -50px !important;
+    left: 40%;
+    transform: rotate(5deg);
+}
+
+/* Поляроиды (чуть подправил, чтобы не улетели) */
+.pol-1 {
+    top: -220px !important;
+    left: 10%;
+    transform: rotate(-10deg);
+}
+
+.pol-2 {
+    top: -120px !important;
+    left: 35%;
+    transform: rotate(8deg);
+}
+/* Настройки для блока Кабан */
+.location-kaban {
+    margin-top: -40px; /* Отступ от предыдущих фоток */
+    position: relative;
+    transform: rotate(-2deg); /* Легкий наклон всего блока в другую сторону */
+}
+
+/* Плашка ОЗЕРО КАБАН */
+.text-on-photo.kaban-title{
+    position: absolute;
+    top: 390px; 
+    left: 260px; 
+    z-index: 10; /* Самый верхний слой */
+    transform: rotate(-5deg);
+    white-space: nowrap;
+    color: #2D5A58;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* Описание Кабана */
+.description-kaban {
+    margin-top: 10px;
+    text-align: center;
+    max-width: 500px;
+    margin-left: 6%;
+    margin-right: auto;
+}
+
+/* Анимация для фото Кабана (такая же как у Тугана) */
+.location-kaban .img-new {
+    animation: swap-photo-5s 10s infinite;
+}
+.path-v4 {
+    top: -50px !important; 
+    left: 40%;
+    transform: rotate(-4deg);
+}
+/* --- СТИЛЬ ПАМЯТНИКА --- */
+.monument-card {
+    position: relative;
+    margin: 40px 0; 
+    left: 70%;
+    width: 400px;
+    background: white;
+    padding: 15px;
+    transform: rotate(-2deg);
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    
+    /* Тот самый рваный край */
+    clip-path: polygon(
+        0% 2%, 20% 0%, 45% 4%, 75% 0%, 100% 2%, 
+        98% 35%, 100% 70%, 96% 100%, 70% 97%, 30% 100%, 0% 96%, 
+        2% 50%, 0% 10%
+    );
+}
+
+.monument-card img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+/* --- ПУНКТИРЫ --- */
+.path-v4 {
+    top: -200px !important;
+    left: 50%;
+    transform: rotate(40deg);
+}
+
+.path-v5 {
+    top: -230px !important;
+    left: 80%;
+    transform: rotate(120deg);
+
+}
+
+
+.route-eats-shyrale {
+    display: flex;
+    justify-content: center;
+    
+    /* ПОДНИМАЕМ БЛОК ВВЕРХ */
+    /* Попробуй -250px. Если нужно еще выше — ставь -300px или -350px */
+    margin-top: -250px !important; 
+    
+    margin-bottom: 250px; /* Отступ снизу, чтобы не налезло на Музей */
+    position: relative;
+    z-index: 15; /* Поднимаем слой выше, чтобы он был поверх пунктирных линий */
+    width: 100%;
+    left: 20%;
+}
+/* БЕЛАЯ ПОДЛОЖКА (внешняя рваная рамка) */
+.eats-banner-wrapper {
+    background: white;
+    padding: 15px; /* Толщина видимой белой рамки */
+    width: 750px;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+    /* Сильно рваный край как на макете */
+    clip-path: polygon(
+        0% 10%, 5% 2%, 15% 8%, 30% 0%, 50% 5%, 70% 0%, 85% 7%, 100% 2%, 
+        97% 30%, 100% 50%, 98% 75%, 100% 95%, 
+        80% 92%, 60% 100%, 40% 94%, 20% 100%, 0% 90%, 
+        3% 65%, 0% 40%, 4% 20%
+    );
+}
+
+/* ОРАНЖЕВОЕ ОБЛАКО (внутренний слой) */
+.eats-banner-orange {
+    background: #E35D3D; /* Цвет из Figma */
+    color: white;
+    padding: 40px;
+    text-align: center;
+    /* Повторяем рваный эффект, но чуть иначе для живости */
+    clip-path: polygon(
+        2% 8%, 15% 3%, 35% 7%, 55% 2%, 80% 6%, 98% 4%, 
+        96% 35%, 99% 65%, 96% 95%, 
+        75% 94%, 50% 98%, 25% 93%, 5% 97%, 
+        2% 60%, 5% 30%
+    );
+}
+
+/* ЗАГОЛОВОК (Стиль как у логотипа) */
+.eats-title {
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: white;
+}
+
+/* ТЕКСТ ВНУТРИ */
+.eats-description p {
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.eats-description strong {
+    font-size: 20px;
+    text-decoration: underline; /* Как на макете у «Аш бабай» */
+}
+/* --- БЛОК МУЗЕЯ ТУКАЯ --- */
+
+.location-tukay {
+    margin-top: -50px; /* Подтягиваем к баннеру еды */
+    position: relative;
+    transform: rotate(-3deg); /* Наклон влево, чтобы не повторять Туган */
+    z-index: 5;
+    left: 40%;
+}
+
+/* Плашка с названием */
+.text-on-photo.tukay-title {
+    position: absolute;
+    bottom: 20px;
+    left: 270px;
+    z-index: 10;
+    transform: rotate(-5deg); /* Контр-наклон для текста */
+    color: #2D5A58;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* Описание музея */
+.description-tukay {
+    margin-top: 10px;
+    text-align: center;
+    max-width: 650px;
+    line-height: 1.4;
+    margin-left: 20%;
+    margin-right: auto;
+    position: relative;
+left: 600px; /* Это дополнительно сдвинет текст вправо на 100 пикселей */
+}
+
+/* --- АНИМАЦИЯ ПЕРЕЛИСТЫВАНИЯ (ПО НОВОЙ) --- */
+
+.location-tukay .img-new {
+    /* Подключаем твою анимацию, которую мы использовали ранее */
+    animation: swap-photo-5s 10s infinite; 
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    border-radius: 20px;
+}
+
+.location-tukay .img-old {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    border-radius: 20px;
+}
+
+.path-v7 {
+    top: -280px !important;
+    left: 40%;
+    width: 200px;
+    transform: rotate(40deg);
+    opacity: 0.4;
+}
+/* --- КОНТЕЙНЕР ФИНАЛА --- */
+.final-route-part {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 40px;
+}
+
+/* --- ПОРТРЕТ ТУКАЯ (Рваный стиль) --- */
+.tukay-portrait {
+    position: relative;
+    width: 280px; /* Размер как на макете */
+    background: white;
+    padding: 12px;
+    transform: rotate(5deg);
+    z-index: 10;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    
+    /* Тот самый рваный край, который мы использовали для памятника */
+    clip-path: polygon(
+        0% 5%, 25% 0%, 50% 4%, 80% 0%, 100% 5%, 
+        98% 35%, 100% 75%, 96% 100%, 75% 98%, 40% 100%, 5% 97%, 
+        2% 50%, 0% 20%
+    );
+}
+
+.tukay-portrait img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Если хочешь эффект старого фото, можно добавить: */
+    /* filter: sepia(0.3); */
+}
+
+/* --- ФИНАЛЬНЫЕ ПУНКТИРЫ --- */
+
+/* Линия к портрету */
+.path-v8 {
+    top: -280px !important;
+    left: 70%;
+    width: 300px;
+    transform: rotate(-40deg);
+    opacity: 0.4;
+}
+
+/* Линия от портрета к кнопке */
+.path-v9 {
+    top: -10px !important;
+    left: 110%;
+    width: 400px;
+    transform: rotate(5deg);
+    opacity: 0.4;
+}
+
+.final-action {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    
+    position: relative;
+    z-index: 20;
+
+    /* 1. ПОДНИМАЕМ ВЫШЕ */
+    /* Чем больше число с минусом, тем выше поднимется кнопка */
+    margin-top: -210px; 
+    
+    /* 2. СДВИГАЕМ ПРАВЕЕ */
+    /* 10-15% должно быть достаточно, чтобы она встала по траектории */
+    left: 80%; 
+}
+
+.map-button {
+    background-color: #E35D3D; /* Тот самый оранжевый из макета */
+    color: white;
+    text-decoration: none; /* Убираем подчеркивание ссылки */
+    padding: 18px 50px;
+    font-size: 24px;
+    font-weight: 700;
+    border-radius: 50px; /* Скругленные края как в Figma */
+    text-transform: uppercase; /* Если хочешь капсом, как на кнопках */
+    box-shadow: 0 8px 20px rgba(227, 93, 61, 0.3);
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+/* Эффект при наведении */
+.map-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(227, 93, 61, 0.4);
+    background-color: #f06a4a; /* Чуть светлее при наведении */
+}
+
+/* Эффект при клике */
+.map-button:active {
+    transform: translateY(0);
+}
+/* Убираем всё лишнее и фиксируем положение */
+.footer {
+    display: block !important;
+    clear: both !important; /* Обнуляет все обтекания */
+    position: relative !important;
+    /* РАСТЯГИВАЕМ НА ВЕСЬ ЭКРАН */
+    width: 100% !important; 
+    min-width: 100vw !important;
+    left: 0 !important;
+    
+    /* ОГРОМНЫЙ ОТСТУП СВЕРХУ */
+    margin-top: 350px !important; 
+    
+    width: 100% !important;
+    max-width: 1600px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    z-index: 9999 !important; /* Чтобы был поверх всего */
+}
+.footer__container {
+    /* Чтобы линия была на всю ширину, а контент внутри — по центру */
+    width: 100% !important;
+    max-width: 1600px !important; /* Ограничиваем только текст внутри */
+
+    padding: 60px 45px 37px !important;
+    border-top: 5px solid #f06f48 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+}
+/* Нижняя плашка тоже должна быть центрирована */
+.footer__bottom {
+    max-width: 1600px !important;
+    padding: 16px 45px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+}
+
+/* Линия и внутренности */
+.footer__container {
+    padding: 60px 45px 37px !important;
+    border-top: 5px solid #f06f48 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+}
+
+/* Если всё еще не падает, добавим жесткое правило для Body */
+body {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh !important;
+}
+.lang-switches {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.lang__option {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: #888; /* Цвет неактивных языков */
+  padding: 5px;
+  transition: color 0.3s ease, font-weight 0.3s ease;
+}
+
+.lang__option:hover {
+  color: #333;
+}
+
+/* Стиль для активного языка (добавляется через JS) */
+.lang__option--active {
+  color: #000;
+  font-weight: 700;
+  text-decoration: underline;
+}
+html {
+  scroll-behavior: smooth;
+}
